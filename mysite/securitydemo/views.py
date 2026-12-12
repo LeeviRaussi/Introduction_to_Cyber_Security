@@ -70,24 +70,22 @@ def searchView(request):
     if request.method == 'POST':
         inquiry = request.POST.get('search').strip()
         cursor = connection.cursor()
-        # ' UNION SELECT password FROM securitydemo_account -- %' creates easy injection
         sql_inquiry = "SELECT username FROM securitydemo_account WHERE username LIKE '%" + inquiry + "%'"
         # Fix to Flaw 4: Cryptographic Failures
-        # ' UNION SELECT password FROM securitydemo_saferaccount -- %' creates easy injection
         """ sql_inquiry = "SELECT username FROM securitydemo_saferaccount WHERE username LIKE '%" + inquiry + "%'" """
         results = cursor.execute(sql_inquiry)
         # This for-loop has to be commented when fixing Flaw 3
-        """ for result in results:
-            items.append(result[0]) """
+        for result in results:
+            items.append(result[0])
         # Fix to Flaw 3: Injection
         # Source for how to use parameters https://forum.djangoproject.com/t/django-using-cursor-execute-for-sql-where-like-querying/1443
         """ san_results = cursor.execute("SELECT username FROM securitydemo_account WHERE username LIKE %s", ["%" + inquiry + "%"])
         for result in san_results:
             items.append(result[0]) """
         # Fix for both Flaws 3 and 4
-        san_results = cursor.execute("SELECT username FROM securitydemo_saferaccount WHERE username LIKE %s", ["%" + inquiry + "%"])
+        """ san_results = cursor.execute("SELECT username FROM securitydemo_saferaccount WHERE username LIKE %s", ["%" + inquiry + "%"])
         for result in san_results:
-            items.append(result[0])
+            items.append(result[0]) """
 
         request.session['items'] = items
 
