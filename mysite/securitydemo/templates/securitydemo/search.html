@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>Search accounts</title>
+    </head>
+
+    <body>
+        <h1>Search accounts</h1>
+
+        <form action="/search/" method="POST">
+	        {% csrf_token %}
+            <input type="text" name="search"/>
+            <input type="submit" value="Search"/>
+        </form>
+
+        <ul>
+            {% for item in items %}
+            <li>{{item}}</li>
+            {% endfor %}
+		</ul>
+
+        <br/>
+        <a href="/">Go back home</a>
+
+
+    </body>
+</html>

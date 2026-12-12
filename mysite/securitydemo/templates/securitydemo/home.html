@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <title>Security Demo Home</title>
+    </head>
+
+
+    <body>
+		<h1>Hello</h1>
+
+        <table>
+		<tr>
+		<th style="text-align:left">Username: <td>{{user.username}} 
+		</table>
+        <br/>
+        <form action='logout/' method="POST">
+			{% csrf_token %}
+            <input type="submit" value="Logout"/>
+        </form>
+
+        <h2>Security Flaw 1: Broken Access Control</h2>
+        <a href="members/">Go to members' page</a>
+
+        <h2>Security Flaw 2: Identification and Authentication Failures</h2>
+        <a href="register/">Register page</a>
+
+        <h2>Security Flaw 3: Injection</h2>
+        <a href="search/">Search accounts page</a>
+
+        <h2>Security Flaw 4: Cryptographic Failures</h2>
+        <a href="add/">Add accounts page</a> Admin users can create more accounts if needed<br/>
+        <a href="search/">Search accounts page</a>
+
+        <h2>Security Flaw 5: Security Logging and Monitoring Failures</h2>
+        <a href="register/">Register page</a>
+    </body>
+
+
+    </body>
+</html>

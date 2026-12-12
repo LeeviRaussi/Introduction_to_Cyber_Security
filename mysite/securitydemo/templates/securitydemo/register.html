@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <body>
+        <h2>Register</h2>
+        <form id='register' action='/register/' method="POST">
+            {% csrf_token %}
+            <span>Username: </span>
+            <input type="text" name="username"/><br/>
+            <!-- Fix to Flaw 2: Identification and Authentication Failures-->
+            <!-- <span>Password (at least 12 characters): </span>
+            <input type="text" name="password"/><br/> -->
+
+            <button type="submit">Register</button>
+        </form>
+        <br/>
+        Your password will be "honey". <!--This will also be deleted in Flaw 2 fix-->
+        <br/>
+        <a href="/">Go back home</a>
+    </body>
+</html>
